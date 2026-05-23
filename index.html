@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicos Libres - Conectamos medicos con pacientes y clinicas eticas</title>
+  <meta name="description" content="Directorio profesional de medicos espanoles que ejercen con etica, autonomia y libertad. Sin aseguradoras. Sin intermediarios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Estilos especificos de la Home */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--azul-marino);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/img/hero-bg.jpg') center/cover no-repeat;
+      opacity: 0.2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,42,106,0.92) 0%, rgba(26,42,106,0.85) 50%, rgba(26,42,106,0.75) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8rem 1.5rem 4rem;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      background: rgba(46,204,113,0.15);
+      color: var(--verde-etico);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--radio-full);
+      border: 1px solid rgba(46,204,113,0.25);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--blanco);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      color: var(--verde-etico);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta .btn {
+      min-width: 200px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--verde-etico);
+    }
+
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Manifiesto */
+    .manifiesto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .manifiesto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: var(--blanco);
+      border-radius: var(--radio-lg);
+      box-shadow: var(--sombra-sm);
+      transition: var(--transicion);
+    }
+
+    .manifiesto-item:hover {
+      box-shadow: var(--sombra-md);
+      transform: translateY(-2px);
+    }
+
+    .manifiesto-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radio-md);
+      background: rgba(46,204,113,0.1);
+      color: var(--verde-etico-oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .manifiesto-item h3 {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      margin-bottom: 0.375rem;
+    }
+
+    .manifiesto-item p {
+      font-size: 0.875rem;
+      color: var(--gris-600);
+      line-height: 1.6;
+    }
+
+    /* Contador */
+    .contador-section {
+      background: var(--azul-marino);
+      color: var(--blanco);
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .contador-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1rem;
+    }
+
+    .contador-numero {
+      font-size: 5rem;
+      font-weight: 800;
+      color: var(--verde-etico);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .contador-label {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.5rem;
+    }
+
+    /* Destacados grid */
+    .destacados-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    /* Como funciona */
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .paso-item {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .paso-numero {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--verde-etico);
+      color: var(--blanco);
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .paso-item h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      margin-bottom: 0.5rem;
+    }
+
+    .paso-item p {
+      font-size: 0.9375rem;
+      color: var(--gris-600);
+      line-height: 1.6;
+    }
+
+    /* CTA Final */
+    .cta-section {
+      background: linear-gradient(135deg, var(--azul-marino) 0%, var(--azul-marino-claro) 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-section p {
+      font-size: 1.125rem;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats {
+        gap: 1.5rem;
+      }
+      .hero-stat-number {
+        font-size: 1.5rem;
+      }
+      .contador-numero {
+        font-size: 3rem;
+      }
+      .hero-cta {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero-cta .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader-spinner"></div>
+    <p style="margin-top:1rem;color:var(--gris-600);font-size:0.875rem;">Cargando...</p>
+  </div>
+
+  <!-- Navegacion -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        Medicos Libres
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="directorio-pacientes.html">Buscar medico</a></li>
+        <li><a href="registro-medico.html">Soy medico</a></li>
+        <li><a href="info-empresas.html">Para clinicas</a></li>
+        <li><a href="info-destacado.html">Destacarme</a></li>
+        <li><a href="donar.html" class="nav-cta">Donar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        Plataforma independiente y sin animo de lucro directo
+      </div>
+      <h1 class="hero-title">
+        Medicos <span>Libres</span>
+      </h1>
+      <p class="hero-subtitle">
+        Conectamos medicos con pacientes y clinicas eticas.<br>
+        Recupera tu autonomia. Sin aseguradoras. Sin intermediarios.
+      </p>
+      <div class="hero-cta">
+        <a href="registro-medico.html" class="btn btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Soy medico
+        </a>
+        <a href="directorio-pacientes.html" class="btn btn-ghost btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Busco medico
+        </a>
+        <a href="info-empresas.html" class="btn btn-ghost btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Soy clinica o empresa
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number">130+</div>
+          <div class="hero-stat-label">Medicos registrados</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">11</div>
+          <div class="hero-stat-label">Especialidades</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">50</div>
+          <div class="hero-stat-label">Provincias</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFIESTO ETICO -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Manifiesto Etico</h2>
+        <p>Los principios que guian a cada medico de esta plataforma. Compromisos innegociables con la practica medica etica.</p>
+      </div>
+      <div class="manifiesto-grid">
+        <div class="manifiesto-item fade-in">
+          <div class="manifiesto-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h3>Tiempo real por paciente</h3>
+            <p>Consultas sin prisas. El tiempo necesario para escuchar, diagnosticar y acompanar. La medicina no se puede cronometrar.</p>
+          </div>
+        </div>
+        <div class="manifiesto-item fade-in">
+          <div class="manifiesto-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3>Autonomia clinica</h3>
+            <p>El medico decide el tratamiento basandose unicamente en el bienestar del paciente, sin presiones de aseguradoras ni protocolos impuestos.</p>
+          </div>
+        </div>
+        <div class="manifiesto-item fade-in">
+          <div class="manifiesto-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <h3>Primum non nocere</h3>
+            <p>"Primero, no danar." Cada decision terapeutica pasa por el filtro de la no maleficencia. Sin sobretratamiento, sin farmacodependencia.</p>
+          </div>
+        </div>
+        <div class="manifiesto-item fade-in">
+          <div class="manifiesto-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <h3>Horarios dimensionados</h3>
+            <p>Atencion medicamente responsable: sin agendas sobrecargadas, sin pacientes encolados, sin minutaje impuesto por terceros.</p>
+          </div>
+        </div>
+        <div class="manifiesto-item fade-in" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto; width: 100%;">
+          <div class="manifiesto-icon" style="background: rgba(26,42,106,0.1); color: var(--azul-marino);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div>
+            <h3>Etica sobre beneficio</h3>
+            <p>La practica medica prioriza el bien del paciente sobre cualquier ganancia economica. Sin comisiones de laboratorios, sin conflictos de interes, sin medicina industrial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTADOR -->
+  <section class="contador-section">
+    <div class="container">
+      <h2 class="fade-in">Ya somos una comunidad en crecimiento</h2>
+      <div class="counter-box fade-in">
+        <div class="counter-number" id="contadorMedicos">0</div>
+        <div class="counter-label">medicos libres registrados</div>
+      </div>
+      <p style="color: rgba(255,255,255,0.5); font-size: 0.9375rem; margin-top: 1rem;">
+        y sumando cada dia... <a href="registro-medico.html" style="color: var(--verde-etico); text-decoration: underline;">Unete tu tambien</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- MEDICOS DESTACADOS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Medicos destacados del mes</h2>
+        <p>Perfiles verificados que ejemplifican los valores de la medicina etica y libre.</p>
+      </div>
+      <div class="destacados-grid" id="destacadosContainer">
+        <!-- Se rellena via JavaScript -->
+      </div>
+      <div class="text-center fade-in" style="margin-top: 2rem;">
+        <a href="directorio-pacientes.html" class="btn btn-secondary btn-lg">Ver directorio completo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Como funciona</h2>
+        <p>Tres pasos simples para conectar medicos y pacientes sin intermediarios.</p>
+      </div>
+      <div class="pasos-grid">
+        <div class="paso-item fade-in">
+          <div class="paso-numero">1</div>
+          <h3>Registro gratuito</h3>
+          <p>El medico se registra verificando su numero de colegiado. La plataforma es 100% gratuita para medicos y pacientes.</p>
+        </div>
+        <div class="paso-item fade-in">
+          <div class="paso-numero">2</div>
+          <h3>Revision etica</h3>
+          <p>Revisamos manualmente cada perfil en 24-48h para garantizar autenticidad y compromiso con los principios eticos.</p>
+        </div>
+        <div class="paso-item fade-in">
+          <div class="paso-numero">3</div>
+          <h3>Contacto directo</h3>
+          <p>El paciente busca y contacta directamente con el medico. Sin intermediarios. Sin comisiones. Sin barreras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="fade-in">La medicina etica es posible</h2>
+      <p class="fade-in">Unete a la comunidad de medicos que han decidido ejercer con libertad, dignidad y responsabilidad.</p>
+      <div class="fade-in" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="registro-medico.html" class="btn btn-primary btn-lg">Registrarme como medico</a>
+        <a href="donar.html" class="btn btn-ghost btn-lg">Apoyar con una donacion</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            Medicos Libres
+          </a>
+          <p>Directorio profesional de medicos espanoles comprometidos con la etica, la autonomia y la libertad de ejercicio medico.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Plataforma</h4>
+          <ul>
+            <li><a href="directorio-pacientes.html">Buscar medico</a></li>
+            <li><a href="registro-medico.html">Registro medico</a></li>
+            <li><a href="info-destacado.html">Perfil destacado</a></li>
+            <li><a href="info-empresas.html">Para clinicas</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="legal.html">Aviso Legal</a></li>
+            <li><a href="legal.html#privacidad">Politica de Privacidad</a></li>
+            <li><a href="legal.html#cookies">Politica de Cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Soporte</h4>
+          <ul>
+            <li><a href="donar.html">Donar al proyecto</a></li>
+            <li><a href="mailto:hola@medicoslibres.es">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> Medicos Libres 2026. Todos los derechos reservados.</p>
+        <p style="font-size: 0.75rem; color: rgba(255,255,255,0.35);">Escribe "admin" para exportar CSV</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
